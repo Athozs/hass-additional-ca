@@ -1,8 +1,7 @@
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/Athozs/hass-additional-ca/validate.yml?branch=main&style=for-the-badge&label=Home%20Assistant%20stable%20|%20Validation)
 ![GitHub Downloads](https://img.shields.io/github/downloads/Athozs/hass-additional-ca/total?label=Total%20Downloads&style=for-the-badge)
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://github.com/hacs/integration)
+[![Home Assistant Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=for-the-badge)](https://www.home-assistant.io/integrations/marketplace/)
 
 <p align="center">
   <img src="img/hass-additional-ca-icon.png" />
@@ -31,16 +30,20 @@ Scenario: You want to import a certificate file into the Home Assistant OS (HAOS
 
 ## 📘 Quick Setup (TL;DR)
 
-1. [Install HACS](https://www.hacs.xyz/docs/use/)
-2. Install the _Additional CA_ integration via HACS or manually without HACS (full docs below).
-3. Copy your private CA to the config folder:
+1. Install _Additional CA_ using the method for your Home Assistant version:
+
+- **2026.11 or newer:** Use the built-in [Marketplace](#11-marketplace-home-assistant-202611-or-newer).
+- **2026.10 or older:** Use [HACS](#12-hacs-home-assistant-202610-or-older).
+- On either version, you can also [install manually](#2-install-manually).
+
+2. Copy your private CA to the config folder:
 
 ```shell
 mkdir -p config/additional_ca
 cp my_ca.crt config/additional_ca/
 ```
 
-4. Enable `additional_ca` in `configuration.yaml`:
+3. Enable `additional_ca` in `configuration.yaml`:
 
 ```yaml
 # configuration.yaml
@@ -51,8 +54,7 @@ additional_ca:
 # ...
 ```
 
-5. Restart Home Assistant
-6. Done!
+4. Restart Home Assistant.
 
 
 ___
@@ -63,8 +65,10 @@ __Table of contents__
   - [📘 What does 'private Certificate Authority (CA)' mean here?](#-what-does-private-certificate-authority-ca-mean-here)
   - [📘 What are the use cases for this integration?](#-what-are-the-use-cases-for-this-integration)
   - [📘 Quick Setup (TL;DR)](#-quick-setup-tldr)
-  - [1. INSTALL WITH HACS](#1-install-with-hacs)
-  - [2. INSTALL WITHOUT HACS](#2-install-without-hacs)
+  - [1. INSTALL WITH MARKETPLACE OR HACS](#1-install-with-marketplace-or-hacs)
+    - [1.1. Marketplace (Home Assistant 2026.11 or newer)](#11-marketplace-home-assistant-202611-or-newer)
+    - [1.2. HACS (Home Assistant 2026.10 or older)](#12-hacs-home-assistant-202610-or-older)
+  - [2. INSTALL MANUALLY](#2-install-manually)
     - [2.1. Docker](#21-docker)
       - [2.1.1. Install using `wget`](#211-install-using-wget)
       - [2.1.2. Download and install manually](#212-download-and-install-manually)
@@ -93,58 +97,26 @@ __Table of contents__
   - [10. KNOWN ISSUES](#10-known-issues)
 
 
-## 1. INSTALL WITH HACS
+## 1. INSTALL WITH MARKETPLACE OR HACS
 
-To install the _Additional CA_ integration with HACS:
+### 1.1. Marketplace (Home Assistant 2026.11 or newer)
 
-* [Install HACS](https://hacs.xyz/docs/use/) if not already done.
-* Then, go to your Home Assistant instance,
-    * -> HACS
-    * -> Search for "Additional CA"
-    * -> Click the three-dots menu for _Additional CA_, then click _Download_
+Starting with Home Assistant 2026.11, the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/) replaces HACS. You do not need to install HACS.
 
-<!--
-If _Additional CA_ integration is not available from HACS interface, install _Additional CA_ by adding this Github repository to HACS custom repositories:
+1. As an administrator, go to **Settings** > **Marketplace**. Accept the warning if prompted.
+2. Search for **Additional CA**, open its page, select **Install**, and confirm.
+3. Follow the [Configuration](#3-configuration) steps to add your certificates in `configuration.yaml`, then restart Home Assistant. _Additional CA_ is configured in YAML, not through the integration setup screen.
 
-* [Install HACS](https://hacs.xyz/docs/use/) if not already done.
-* Then, go to your Home Assistant,
-    * -> HACS
-    * -> Click the three-dots menu in top-right corner
-    * -> Custom repositories
-    * -> Fill in
-      - Repository: https://github.com/Athozs/hass-additional-ca.git
-      - Type: Integration
-    * -> Click Add
+### 1.2. HACS (Home Assistant 2026.10 or older)
 
-![](img/hacs-custom-repo.png) ![](img/hacs-repo-box.png)
--->
+1. [Install HACS](https://www.hacs.xyz/docs/use/) if it isn't already installed.
+2. Open **HACS** from the sidebar, search for **Additional CA**, and select **Download** from the repository's three-dot menu.
+3. Follow the [Configuration](#3-configuration) steps, then restart Home Assistant.
 
 
-## 2. INSTALL WITHOUT HACS
+## 2. INSTALL MANUALLY
 
 ### 2.1. Docker
-
-<!-- To install _Additional CA_ integration without HACS, if you're running Home Assistant with Docker, you can use `git` or `wget`. -->
-
-To install _Additional CA_ integration without HACS, if you're running Home Assistant with Docker, you can use `wget`.
-
-<!-- #### 2.1.1. Install using `git`
-
-Download and install using `git`:
-
-```shell
-# move to your Home Assistant directory containing the 'config' folder
-cd /path/to/home-assistant
-# git clone Addition CA integration
-git clone https://github.com/Athozs/hass-additional-ca.git
-# copy additional_ca integration to Home Assistant custom components
-mkdir -p config/custom_components
-cp -r hass-additional-ca/custom_components/additional_ca config/custom_components/
-# (Optional) update Addition CA version in manifest.json
-ADDITIONAL_CA_VERSION=$(wget -qO- https://api.github.com/repos/Athozs/hass-additional-ca/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
-sed -i "s/\"version\": \".*\"/\"version\": \"$ADDITIONAL_CA_VERSION\"/" config/custom_components/additional_ca/manifest.json
-# Installation is done, now see section [Configuration](#3-configuration) in this README.md
-``` -->
 
 #### 2.1.1. Install using `wget`
 
@@ -173,7 +145,7 @@ cp -r additional_ca config/custom_components/
 
 ### 2.2. HAOS - Home Assistant Operating System
 
-To install the _Additional CA_ integration without HACS if you're running Home Assistant from HAOS:
+To install _Additional CA_ manually on Home Assistant OS:
 
 * Go to the [Add-on store](https://my.home-assistant.io/redirect/supervisor_store/)
 * Install one of the SSH add-ons (you need to enable "Advanced mode" in your user profile to see them: Click your login name at the bottom left of the screen -\> Enable Advanced mode)
@@ -324,10 +296,16 @@ additional_ca:
 
 If you upgrade to a new version of Home Assistant, you need to restart Home Assistant to load your certificates again with _Additional CA_.
 
+When you upgrade to Home Assistant 2026.11 or newer, [the Marketplace takes over from HACS automatically](https://www.home-assistant.io/integrations/marketplace/#coming-from-hacs). If you installed _Additional CA_ through HACS, it stays installed and you don't need to change your configuration or reinstall it.
+
 
 ### 4.2. Additional CA
 
-If you upgrade to a new version of the _Additional CA_ integration, you need to restart Home Assistant to load your certificates again.
+* **Marketplace (2026.11 or newer):** Install the _Additional CA_ update under **Settings** > **Updates**.
+* **HACS (2026.10 or older):** When an update is available, open **HACS**, find _Additional CA_, and select **Redownload** from its repository menu.
+* **Manual install:** Download the new release and replace the `custom_components/additional_ca` folder using the [manual installation steps](#2-install-manually). Keep your `configuration.yaml` and the separate `config/additional_ca/` folder containing your certificates.
+
+After updating _Additional CA_, restart Home Assistant to load your certificates again.
 
 
 ## 5. HOW DOES _Additional CA_ WORK UNDER THE HOOD?
@@ -449,30 +427,15 @@ Alternatively, you could reset system CA of Home Assistant, see section [Reset C
 
 To uninstall the _Additional CA_ integration, follow these steps:
 
-1. Uninstall it from `custom_components`:
+1. Remove the `additional_ca` section from `configuration.yaml`.
+2. Remove the integration files using the method that manages your installation:
 
-If you installed the _Additional CA_ integration via HACS:
-
-* Go to your Home Assistant
-* -> HACS
-* -> Locate _Additional CA_
-* -> Click the three-dots menu for _Additional CA_, then click _Remove_
-
-Or, if you installed the _Additional CA_ integration manually:
+- **Marketplace (2026.11 or newer):** Go to **Settings** > **Marketplace**, open **Additional CA**, then select **Uninstall** from the three-dot menu. If prompted to remove the existing integration setup, select **Delete and uninstall**.
+- **HACS (2026.10 or older):** Open **HACS**, find **Additional CA**, and select **Remove** from its three-dot menu.
+- **Manual install:** Remove only the `config/custom_components/additional_ca` folder:
 
 ```shell
 rm -r config/custom_components/additional_ca
-```
-
-2. Remove the `additional_ca` domain key from `configuration.yaml`:
-
-```yaml
-# configuration.yaml
----
-default_config:
-# additional_ca:
-#   some_ca: my_ca.crt
-# ...
 ```
 
 3. Optionally, remove the `additional_ca` folder containing your private CAs:
