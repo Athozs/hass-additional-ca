@@ -1,4 +1,10 @@
 {
+  "config": {
+    "step": {},
+    "abort": {
+      "yaml_only": "Additional CA is configured in configuration.yaml. Place your CA files in the additional_ca folder, list them under additional_ca in configuration.yaml, and restart Home Assistant."
+    }
+  },
   "issues": {
     "needs_restart": {
       "title": "Home Assistant needs to be restarted",

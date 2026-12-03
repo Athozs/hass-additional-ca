@@ -207,7 +207,7 @@ If you're running Home Assistant Core (as a Python package) directly on the host
 
 ## 3. CONFIGURATION
 
-For now, _Additional CA_ cannot be configured from the UI dashboard. This may be possible in a future release.
+For now, _Additional CA_ is configured in `configuration.yaml`, it cannot be configured from the UI dashboard. This may be possible in a future release.
 
 To configure the _Additional CA_ integration, follow these steps:
 
