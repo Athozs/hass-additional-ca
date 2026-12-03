@@ -105,7 +105,7 @@ Starting with Home Assistant 2026.11, the built-in [Marketplace](https://www.hom
 
 1. As an administrator, go to **Settings** > **Marketplace**. Accept the warning if prompted.
 2. Search for **Additional CA**, open its page, select **Install**, and confirm.
-3. Follow the [Configuration](#3-configuration) steps to add your certificates in `configuration.yaml`, then restart Home Assistant. _Additional CA_ is configured in YAML, not through the integration setup screen.
+3. After a fresh install, select **View documentation** in the Marketplace dialog. Follow the [Configuration](#3-configuration) steps to add your certificates in `configuration.yaml`, then restart Home Assistant.
 
 ### 1.2. HACS (Home Assistant 2026.10 or older)
 

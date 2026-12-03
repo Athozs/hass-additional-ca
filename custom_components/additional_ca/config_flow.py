@@ -1,4 +1,4 @@
-"""The Config Flow for Additional CA integration."""
+"""Internal YAML import flow, not advertised for UI setup in the manifest."""
 
 from typing import Any
 
